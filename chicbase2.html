@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .course-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* รูปภาพอาหาร (Placeholder) */
+        .hero-image {
+            width: 100%;
+            height: 220px;
+            background-color: #ddd;
+            background-image: url('src/chic.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        h1 {
+            color: #e65100; /* สีส้มของหัวข้อ (แต่ปุ่มห้ามใช้นะ) */
+            font-size: 22px;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* --- โซนปุ่มทดลอง (BASELINE) --- */
+        /* ปัจจัย 4: ตำแหน่ง (Position) -> วางหลบมุมขวาล่าง */
+        .action-area {
+            display: flex;
+            justify-content: flex-end; /* ชิดขวา ทำให้หางยากกว่าตรงกลาง */
+            padding-top: 10px;
+        }
+
+        .btn-experiment {
+            /* ปัจจัย 1: สี (Color) -> เทาเข้ม ไม่ดึงดูด */
+            background-color: #607d8b; 
+            color: white;
+
+            /* ปัจจัย 2: ความมน (Shape) -> เหลี่ยม 0px */
+            border-radius: 10%; 
+            border: none;
+
+            /* ปัจจัย 3: ขนาด (Size) -> มาตรฐาน เล็กพอดีคำ */
+            padding: 10px 24px;
+            font-size: 16px;
+            font-family: 'Kanit', sans-serif;
+            cursor: pointer;
+        }
+
+        .btn-experiment:hover {
+            opacity: 0.9;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="course-container">
+        <div class="hero-image"></div>
+        
+        <div class="content">
+            <h1>คอร์สตำส้มตำเงินล้าน: สูตรลับฉบับพรี่คิว</h1>
+            
+            <p>อยากเปิดร้านส้มตำแต่รสชาติยังไม่นิ่ง? หรือแค่อยากตำทานเองที่บ้านให้อร่อยเหมือนร้านดัง? คอร์สนี้จะสอนคุณตั้งแต่การเลือกมะละกอ การเคี่ยวน้ำปลาร้าสูตรเด็ด ไปจนถึงเทคนิคการตำให้เส้นกรอบเด้งสู้ฟัน</p>
+            
+            <p>เรียนจบการันตีรสชาติ พร้อมแจกสูตร "ไก่ย่างวิเชียร" ฟรี! ไม่มีพื้นฐานก็เรียนได้ วิดีโอเข้าใจง่าย ดูซ้ำได้ตลอดชีพ</p>
+
+            <div class="price">ราคาพิเศษ 990 บาท (จาก 2,500)</div>
+
+            <div class="action-area">
+                <button class="btn-experiment" onclick="stopTimer()">สมัคร</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let startTime;
+
+        // เริ่มจับเวลาเมื่อโหลดหน้าเสร็จ
+        window.onload = function() {
+            startTime = new Date().getTime();
+        };
+
+        function stopTimer() {
+            let endTime = new Date().getTime();
+            let duration = (endTime - startTime) / 1000;
+            
+            // แสดงผลลัพธ์
+            alert(`🌶️ ผลการทดลอง Baseline:\nคุณใช้เวลาหาและกดปุ่ม: ${duration} วินาที`);
+            
+            // ถ้าเป็นการทดลองจริง จะส่งค่า duration ไปเก็บใน Google Sheets/Database
+        }
+    </script>
+
+</body>
+</html>
